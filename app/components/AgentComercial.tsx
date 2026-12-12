@@ -116,16 +116,30 @@ export default function AgentComercial() {
                 segmento: data.segmento,
               });
             } else if (data.type === "done") {
-              setMessages((prev) =>
-                prev.map((m) =>
-                  m.id === msgId ? { ...m, streaming: false } : m
-                )
-              );
-              setHistory((prev) => [
-                ...prev,
-                { role: "assistant", content: fullText },
-              ]);
-            }
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === msgId ? { ...m, streaming: false } : m
+              )
+            );
+            setHistory((prev) => [
+              ...prev,
+              { role: "assistant", content: fullText },
+            ]);
+          } else if (data.type === "error") {
+            setMessages((prev) =>
+              prev.map((m) =>
+                m.id === msgId
+                  ? {
+                      ...m,
+                      content:
+                        data.message ??
+                        "Desculpe, tive um problema de conexão. Pode tentar novamente?",
+                      streaming: false,
+                    }
+                  : m
+              )
+            );
+          }
           } catch {
             // ignore malformed event
           }
@@ -144,8 +158,21 @@ export default function AgentComercial() {
         )
       );
     } finally {
-      setIsStreaming(false);
-    }
+        setIsStreaming(false);
+        setMessages((prev) =>
+          prev.map((m) =>
+            m.id === msgId && m.streaming
+              ? {
+                  ...m,
+                  content:
+                    m.content ||
+                    "Desculpe, tive um problema de conexão. Pode tentar novamente?",
+                  streaming: false,
+                }
+              : m
+          )
+        );
+      }
   }, []);
 
   useEffect(() => {
