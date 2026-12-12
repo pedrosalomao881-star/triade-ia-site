@@ -4,10 +4,10 @@ import { SYSTEM_PROMPT, LEAD_CAPTURE_TOOL } from "@/lib/agent/prompt";
 import { createClient } from "@supabase/supabase-js";
 
 function getSupabase() {
-  return createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-  );
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anonKey) return null;
+  return createClient(url, anonKey);
 }
 
 export const runtime = "nodejs";
@@ -18,21 +18,21 @@ type ApiMsg = { role: "user" | "assistant"; content: string | Anthropic.ContentB
 async function getAnthropicApiKey(): Promise<string> {
   const supabase = getSupabase();
 
-  // Tentar buscar do Supabase primeiro
-  try {
-    const { data, error } = await supabase
-      .from("soaf_config")
-      .select("value")
-      .eq("key", "ANTHROPIC_API_KEY")
-      .single();
-
-    if (!error && data?.value) {
-      return data.value;
+  // Tentar buscar do Supabase primeiro, se configurado
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("soaf_config")
+        .select("value")
+        .eq("key", "ANTHROPIC_API_KEY")
+        .single();
+      if (!error && data?.value) {
+        return data.value;
+      }
+    } catch {
+      console.error("[agent] Falha ao buscar a chave no Supabase; usando a variável de ambiente.");
     }
-  } catch (e) {
-    // Ignorar erro e usar fallback
   }
-
   // Fallback: usar variável de ambiente
   const envKey = process.env.ANTHROPIC_API_KEY;
   if (!envKey) {
@@ -84,16 +84,31 @@ export async function POST(request: NextRequest) {
 
         if (toolUse && toolUse.name === "capturar_lead") {
           const leadInput = toolUse.input as Record<string, unknown>;
-          const supabase = getSupabase();
-          const { data: savedLead } = await supabase.from("site_leads").insert({
-            nome: leadInput.nome ?? null,
-            empresa: leadInput.empresa ?? null,
-            whatsapp: leadInput.whatsapp ?? null,
-            setor: leadInput.segmento ?? null,
-            source: "agente_comercial",
-            temperatura: leadInput.temperatura ?? null,
-          }).select("id").single();
-          const savedId = savedLead?.id ?? crypto.randomUUID();
+          let savedId = crypto.randomUUID();
+          try {
+            const supabase = getSupabase();
+            if (supabase) {
+              const { data: savedLead, error: leadError } = await supabase
+                .from("site_leads")
+                .insert({
+                  nome: leadInput.nome ?? null,
+                  empresa: leadInput.empresa ?? null,
+                  whatsapp: leadInput.whatsapp ?? null,
+                  setor: leadInput.segmento ?? null,
+                  source: "agente_comercial",
+                  temperatura: leadInput.temperatura ?? null,
+                })
+                .select("id")
+                .single();
+              if (leadError) {
+                console.error("[agent] Falha ao salvar o lead no Supabase.");
+              } else if (savedLead?.id) {
+                savedId = savedLead.id;
+              }
+            }
+          } catch {
+            console.error("[agent] Falha ao salvar o lead no Supabase.");
+          }
 
           enqueue({
             type: "lead_captured",
@@ -140,11 +155,9 @@ export async function POST(request: NextRequest) {
 
         enqueue({ type: "done" });
       } catch (e) {
-        enqueue({
-          type: "error",
-          message: e instanceof Error ? e.message : "Erro interno",
-        });
-      } finally {
+          console.error("[agent] Erro ao processar a requisição:", e instanceof Error ? e.name : "UnknownError");
+          enqueue({ type: "error", message: "Não foi possível responder agora. Tente novamente em instantes." });
+        } finally {
         controller.close();
       }
     },
