@@ -14,29 +14,12 @@ export const runtime = "nodejs";
 
 type ApiMsg = { role: "user" | "assistant"; content: string | Anthropic.ContentBlock[] };
 
-// Função para obter a chave da API Anthropic (do Supabase ou variável de ambiente)
-async function getAnthropicApiKey(): Promise<string> {
-  const supabase = getSupabase();
-
-  // Tentar buscar do Supabase primeiro, se configurado
-  if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from("soaf_config")
-        .select("value")
-        .eq("key", "ANTHROPIC_API_KEY")
-        .single();
-      if (!error && data?.value) {
-        return data.value;
-      }
-    } catch {
-      console.error("[agent] Falha ao buscar a chave no Supabase; usando a variável de ambiente.");
-    }
-  }
-  // Fallback: usar variável de ambiente
+// A chave Anthropic vem somente da variável de ambiente da Vercel.
+// O Supabase é usado apenas para gravar leads, nunca para obter credenciais.
+function getAnthropicApiKey(): string {
   const envKey = process.env.ANTHROPIC_API_KEY;
   if (!envKey) {
-    throw new Error("ANTHROPIC_API_KEY não configurada no Supabase nem em variáveis de ambiente");
+    throw new Error("ANTHROPIC_API_KEY não configurada nas variáveis de ambiente");
   }
   return envKey;
 }
@@ -56,8 +39,8 @@ export async function POST(request: NextRequest) {
         controller.enqueue(encoder.encode(sse(payload)));
 
       try {
-        // Obter chave do Supabase
-        const apiKey = await getAnthropicApiKey();
+        // Chave Anthropic somente da variável de ambiente da Vercel
+        const apiKey = getAnthropicApiKey();
         const anthropic = new Anthropic({ apiKey });
 
         const firstStream = anthropic.messages.stream({
@@ -84,41 +67,51 @@ export async function POST(request: NextRequest) {
 
         if (toolUse && toolUse.name === "capturar_lead") {
           const leadInput = toolUse.input as Record<string, unknown>;
-          let savedId = crypto.randomUUID();
+          const leadId = crypto.randomUUID();
+          let leadSaved = false;
           try {
             const supabase = getSupabase();
-            if (supabase) {
-              const { data: savedLead, error: leadError } = await supabase
+            if (!supabase) {
+              console.error("[agent] Supabase não configurado; lead não gravado.");
+            } else {
+              const { error: leadError } = await supabase
                 .from("site_leads")
                 .insert({
+                  id: leadId,
                   nome: leadInput.nome ?? null,
                   empresa: leadInput.empresa ?? null,
                   whatsapp: leadInput.whatsapp ?? null,
                   setor: leadInput.segmento ?? null,
                   source: "agente_comercial",
                   temperatura: leadInput.temperatura ?? null,
-                })
-                .select("id")
-                .single();
+                  criado_em: new Date().toISOString(),
+                });
               if (leadError) {
                 console.error("[agent] Falha ao salvar o lead no Supabase.");
-              } else if (savedLead?.id) {
-                savedId = savedLead.id;
+              } else {
+                leadSaved = true;
               }
             }
           } catch {
             console.error("[agent] Falha ao salvar o lead no Supabase.");
           }
 
-          enqueue({
-            type: "lead_captured",
-            temperatura: leadInput.temperatura,
-            nome: leadInput.nome,
-            empresa: leadInput.empresa,
-            whatsapp: leadInput.whatsapp,
-            segmento: leadInput.segmento,
-            id: savedId,
-          });
+          if (leadSaved) {
+            enqueue({
+              type: "lead_captured",
+              temperatura: leadInput.temperatura,
+              nome: leadInput.nome,
+              empresa: leadInput.empresa,
+              whatsapp: leadInput.whatsapp,
+              segmento: leadInput.segmento,
+              id: leadId,
+            });
+          } else {
+            enqueue({
+              type: "lead_capture_failed",
+              message: "Não foi possível registrar seus dados agora. Tente novamente em instantes.",
+            });
+          }
 
           const followUpStream = anthropic.messages.stream({
             model: "claude-haiku-4-5-20251001",
@@ -134,7 +127,10 @@ export async function POST(request: NextRequest) {
                   {
                     type: "tool_result",
                     tool_use_id: toolUse.id,
-                    content: JSON.stringify({ success: true, id: savedId }),
+                    content: JSON.stringify({
+                      success: leadSaved,
+                      id: leadSaved ? leadId : null,
+                    }),
                   },
                 ],
               },
