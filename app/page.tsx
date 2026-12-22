@@ -4,6 +4,7 @@ import EcossistemasTriadeSection from './components/EcossistemasTriadeSection';
 import ProblemaSection from './components/ProblemaSection';
 import MaturidadeSection from './components/MaturidadeSection';
 import ApplicacoesReaisSection from './components/ApplicacoesReaisSection';
+import ThunderSection from './components/ThunderSection';
 import DiagnosticoSection from './components/DiagnosticoSection';
 import CapacidadesSection from './components/CapacidadesSection';
 import SolucaoSection from './components/SolucaoSection';
@@ -23,6 +24,9 @@ export default function Home() {
       </section>
       <section id="aplicacoes-reais">
         <ApplicacoesReaisSection />
+      </section>
+      <section id="ia-executora">
+        <ThunderSection />
       </section>
       <EcossistemasTriadeSection />
       <section id="diagnostico-ai-first">

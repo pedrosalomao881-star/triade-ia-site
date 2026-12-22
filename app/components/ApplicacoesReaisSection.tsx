@@ -153,39 +153,9 @@ export default function ApplicacoesReaisSection() {
           ))}
         </div>
 
-        {/* Bloco Experiência Real - Ao Vivo */}
-        <div className="bg-white rounded-2xl border border-[#e5e7eb] p-12 md:p-16 text-center">
-          <div className="inline-block px-4 py-2 rounded-full bg-[#00FF87]/10 border border-[#00FF87]/30 mb-6">
-            <span className="text-xs font-semibold tracking-wider text-[#00FF87] uppercase">
-              Experiência Real - Ao Vivo
-            </span>
-          </div>
-
-          <h3 className="text-4xl md:text-5xl font-black tracking-tighter text-[#050505] mb-6">
-            Converse agora com a Sof[IA]
-          </h3>
-
-          <p className="text-base text-[#57606f] max-w-2xl mx-auto mb-2 leading-relaxed font-light">
-            Nossa agente de atendimento com IA responde dúvidas sobre a TRÍADE, inteligência artificial para transformar sua empresa — com contexto, histórico e personalização.
-          </p>
-
-          <p className="text-xs text-[#a1a5b3] mb-10">
-            Siga a conversa. Presença máxima. Sem cadastros obrigatórios.
-          </p>
-
-          <a
-            href="https://bit.ly/FalarComaSofia"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-10 py-4 rounded-lg font-semibold bg-[#00FF87] text-[#050505] hover:bg-[#00e576] active:scale-95 transition-all duration-200 shadow-lg shadow-[#00FF87]/20 text-sm tracking-wide mb-4"
-          >
-            Falar com a Sof[IA] agora
-          </a>
-
-          <p className="text-xs text-[#a1a5b3]">
-            via WhatsApp. Resposta imediata. Sem comerciários necessários.
-          </p>
-        </div>
+        {/* O antigo bloco "Experiência Real - Ao Vivo" (Sof[IA]) foi substituído
+            pela seção do Thunder (ThunderSection), exibida logo após esta seção
+            na home. O atendimento via WhatsApp passou a ser da Iara. */}
       </div>
     </section>
   );
