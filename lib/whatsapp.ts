@@ -1,4 +1,5 @@
 const PHONE = "556496123145"; // Sofia IA — porta de entrada WhatsApp do site
+export const PHONE_IARA = "5564992966118"; // TRÍADE (64) 99296-6118 — atendimento Iara (DiagnosticoForm/QuizMaturidade)
 
 interface WhatsAppContext {
   nome?: string;
@@ -16,7 +17,7 @@ const MATURITY_LABELS: Record<number, string> = {
   5: "Empresa AI-First",
 };
 
-export function buildWhatsAppUrl(ctx?: WhatsAppContext): string {
+export function buildWhatsAppUrl(ctx?: WhatsAppContext, phone: string = PHONE): string {
   let text: string;
 
   if (!ctx || Object.keys(ctx).length === 0) {
@@ -41,7 +42,7 @@ export function buildWhatsAppUrl(ctx?: WhatsAppContext): string {
     text = parts.join(" ");
   }
 
-  return `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 }
 
 // Pre-built constants — import these instead of hardcoding WA_LINK everywhere
@@ -49,8 +50,8 @@ export const WA_DEFAULT = buildWhatsAppUrl();
 // Link direto pro WhatsApp comercial da TRÍADE (64) 99296-6118 — atendimento
 // da Iara. Usado nos CTAs genéricos de "Diagnóstico" (Navbar, Footer) e no
 // atendimento. Substituiu o encurtador bit.ly/FalarComaSofia em 2026-12-22.
-// Os formulários (DiagnosticoForm/QuizMaturidade) continuam chamando
-// buildWhatsAppUrl() diretamente para manter a mensagem pré-preenchida
-// com nome/empresa/nível — não afetados por esta constante.
+// Os formulários (DiagnosticoForm/QuizMaturidade) chamam buildWhatsAppUrl()
+// passando PHONE_IARA como destino, mantendo a mensagem pré-preenchida
+// com nome/empresa/nível (troca aprovada em 2026-12-22).
 export const WA_DIAGNOSTICO = "https://wa.me/5564992966118";
 export const WA_QUIZ = buildWhatsAppUrl({ origem: "quiz" });

@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react";
 import { ArrowRight, ChevronRight, CheckCircle2 } from "lucide-react";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, PHONE_IARA } from "@/lib/whatsapp";
 import type { Lead } from "@/types";
 
 const QUESTIONS = [
@@ -195,7 +195,7 @@ export default function QuizMaturidade() {
     }
 
     setFase("sucesso");
-    const url = buildWhatsAppUrl({ nome: form.nome, empresa: form.empresa, setor: form.setor, nivel: nivel.nivel });
+    const url = buildWhatsAppUrl({ nome: form.nome, empresa: form.empresa, setor: form.setor, nivel: nivel.nivel }, PHONE_IARA);
     setTimeout(() => window.open(url, "_blank"), 800);
   }
 
