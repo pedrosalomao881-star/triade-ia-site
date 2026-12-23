@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Landing pages de produtos
     { url: `${BASE_URL}/creditOS`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE_URL}/creditorx-landing`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
+    { url: `${BASE_URL}/operador`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE_URL}/scenarioos`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE_URL}/soaf-privado-empresario`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
     { url: `${BASE_URL}/soaf-privado-contador`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.95 },
