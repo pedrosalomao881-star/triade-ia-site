@@ -37,7 +37,7 @@ const KIWIFY_CHECKOUT_URL = "";
 // hospedar no canal do YouTube "Operador de IA pelo Celular" e incorporar
 // aqui via embed. O vídeo é NÃO LISTADO (só abre por este embed/link).
 // ============================================================================
-const VSL_YOUTUBE_EMBED = "https://www.youtube.com/embed/XHq7MNGyT1I";
+const VSL_YOUTUBE_EMBED = "https://www.youtube.com/embed/hg2PkXi8_8s";
 
 const PRECO = "R$ 97";
 
