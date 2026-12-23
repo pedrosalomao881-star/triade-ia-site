@@ -29,7 +29,7 @@ import { PHONE_IARA } from "@/lib/whatsapp";
 // Enquanto estiver VAZIO (""), os botões aparecem como "Checkout abrindo
 // em breve" e NÃO apontam pra nenhum link inventado.
 // ============================================================================
-const KIWIFY_CHECKOUT_URL = "";
+const KIWIFY_CHECKOUT_URL = "https://pay.kiwify.com.br/Qusb8Ah";
 
 // ============================================================================
 // 🎬 VSL — VÍDEO DE APRESENTAÇÃO (hospedado no YouTube, NÃO LISTADO)
