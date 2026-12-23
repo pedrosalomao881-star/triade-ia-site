@@ -570,10 +570,10 @@ export default function OperadorPage() {
           </div>
           <div className="border-l border-[#00FF87]/30 pl-8">
             <p className="text-[#B8BCC8] leading-relaxed">
-              <span className="text-white font-semibold">Transparência de produção:</span> os
-              blocos 1 a 14 do curso já estão prontos e aprovados. Os demais blocos, o vídeo de
-              introdução e o vídeo de encerramento estão em produção e entram em sequência — a
-              página diz o que está pronto, e o curso entrega o que a página diz.
+              <span className="text-white font-semibold">Transparência de produção:</span> o
+              curso está completo — abertura, os blocos das operações reais e o encerramento,
+              com a voz do André (clone declarado) na apresentação e no fechamento. A página
+              diz o que está pronto, e o curso entrega o que a página diz.
             </p>
           </div>
 
