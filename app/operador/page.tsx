@@ -58,6 +58,21 @@ export const metadata: Metadata = {
     title: "Operador de IA pelo Celular | TRÍADE IA",
     description:
       "Você comanda. A IA executa. O método Muse Executora por Blocos, 100% pelo celular — sem promessa de renda, com operação real mostrada na tela.",
+    images: [
+      {
+        url: "https://triadeiaos.com/operador/og-operador.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Operador de IA pelo Celular — Você comanda. A IA executa.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Operador de IA pelo Celular | TRÍADE IA",
+    description:
+      "Você comanda. A IA executa. Curso prático 100% pelo celular, sem computador.",
+    images: ["https://triadeiaos.com/operador/og-operador.jpg"],
   },
 };
 
