@@ -9,6 +9,7 @@ import {
   Megaphone,
   MessageCircle,
   MousePointerClick,
+  Play,
   ShieldCheck,
   Smartphone,
   Users,
@@ -29,6 +30,16 @@ import { PHONE_IARA } from "@/lib/whatsapp";
 // em breve" e NÃO apontam pra nenhum link inventado.
 // ============================================================================
 const KIWIFY_CHECKOUT_URL = "";
+
+// ============================================================================
+// 🎬 VSL — VÍDEO DE APRESENTAÇÃO (em produção)
+// O arquivo final sai de ~/workspace/curso-muse-celular/vsl/.
+// QUANDO ELE EXISTIR: copie o arquivo pra public/operador/ e cole o caminho
+// aqui — ex.: const VSL_VIDEO_SRC = "/operador/vsl-operador.mp4";
+// O slot abaixo troca o placeholder pelo player automaticamente.
+// Enquanto estiver VAZIO (""), aparece o aviso honesto "chegando".
+// ============================================================================
+const VSL_VIDEO_SRC = "/operador/vsl-operador.mp4";
 
 const PRECO = "R$ 97";
 
@@ -85,6 +96,48 @@ function BotaoCompra({
   );
 }
 
+// Slot de vídeo reutilizável (VSL e degustações): com `src` preenchido vira
+// player; vazio, mostra placeholder honesto no padrão visual da página.
+function VideoSlot({
+  src,
+  titulo,
+  textoPlaceholder,
+  vertical = false,
+}: {
+  src: string;
+  titulo: string;
+  textoPlaceholder: string;
+  vertical?: boolean;
+}) {
+  const moldura = vertical ? "aspect-[9/16]" : "aspect-video";
+  if (src) {
+    return (
+      <video
+        controls
+        preload="metadata"
+        playsInline
+        className={`w-full ${moldura} object-cover rounded-2xl border border-[#1f3a5c] bg-black shadow-2xl`}
+        aria-label={titulo}
+      >
+        <source src={src} />
+      </video>
+    );
+  }
+  return (
+    <div
+      className={`w-full ${moldura} rounded-2xl border-2 border-dashed border-[#00FF87]/30 bg-gradient-to-br from-[#0c1830] to-[#050505] flex flex-col items-center justify-center gap-4 px-6 text-center`}
+      role="img"
+      aria-label={`${titulo} — vídeo chegando`}
+    >
+      <span className="w-16 h-16 rounded-full border border-[#00FF87]/40 bg-[#00FF87]/10 flex items-center justify-center">
+        <Play className="w-7 h-7 text-[#00FF87] ml-1" />
+      </span>
+      <p className="text-white font-semibold">{titulo}</p>
+      <p className="text-sm text-[#7D8290] leading-relaxed">{textoPlaceholder}</p>
+    </div>
+  );
+}
+
 const capacidades = [
   {
     icon: FileText,
@@ -112,42 +165,95 @@ const capacidades = [
   },
 ];
 
-const modulos = [
+type Modulo = {
+  numero: string;
+  titulo: string;
+  imagem: string;
+  imagemAlt: string;
+  descricao: string;
+  ferramentas?: string[];
+  foco?: string;
+};
+
+const modulos: Modulo[] = [
   {
     numero: "01",
     titulo: "A virada",
+    imagem: "/operador/modulo-01-virada.webp",
+    imagemAlt: "ThunderIA de braços cruzados, em postura de comando",
     descricao:
       "O assistente de IA não é agenda nem lembrete: é operador. Você entende o que ele executa, o que ele NÃO faz sozinho e por que cada passo passa pela sua aprovação.",
   },
   {
     numero: "02",
     titulo: "Comandar pelo celular",
+    imagem: "/operador/modulo-02-whatsapp.webp",
+    imagemAlt: "ThunderIA segurando um celular com uma conversa de WhatsApp na tela",
     descricao:
-      "Navegador, logins e plataformas na palma da mão. Segurança primeiro: autenticação em duas etapas, permissões mínimas e o que nunca delegar.",
+      "Navegador, logins e plataformas na palma da mão — a operação começa no WhatsApp, onde você já vive. Segurança primeiro: autenticação em duas etapas, permissões mínimas e o que nunca delegar.",
   },
   {
     numero: "03",
     titulo: "A mesa",
+    imagem: "/operador/modulo-03-mesa.webp",
+    imagemAlt: "ThunderIA à mesa de reunião, cercada por balões de conversa coloridos",
+    foco: "object-[50%_30%]",
     descricao:
       "Outras IAs como especialistas da sua operação: como perguntar, cruzar as respostas e filtrar consenso × divergência antes de decidir.",
+    ferramentas: ["Muse", "ChatGPT", "Claude", "DeepSeek", "Gemini", "Perplexity", "Manus", "Copilot"],
   },
   {
     numero: "04",
     titulo: "Conteúdo que vende",
+    imagem: "/operador/modulo-04-conteudo.webp",
+    imagemAlt: "ThunderIA com megafone e celular, apresentando conteúdo",
     descricao:
       "Copy, página, funil e material de apoio com botão clicável — produzidos em blocos, na tela, com você aprovando cada entrega.",
   },
   {
     numero: "05",
     titulo: "Vídeo sem câmera",
+    imagem: "/operador/modulo-05-video.webp",
+    imagemAlt: "ThunderIA produzindo vídeo vertical com celular no tripé e ring light",
     descricao:
       "Animação, voz sintética declarada, legenda e publicação: o caminho completo de um vídeo vertical sem filmar nada.",
   },
   {
     numero: "06",
     titulo: "Operação diária",
+    imagem: "/operador/modulo-06-operacao.webp",
+    imagemAlt: "ThunderIA na mesa de trabalho, conferindo a lista de tarefas do dia",
+    foco: "object-[50%_15%]",
     descricao:
       "Publicar, monitorar, corrigir e registrar. A memória da operação como sistema que se constrói — é ela que faz a IA melhorar com você.",
+  },
+];
+
+// ============================================================================
+// 🎬 DEGUSTAÇÃO — recortes de aulas reais (em produção)
+// Os arquivos saem de ~/workspace/curso-muse-celular/degustacao/.
+// QUANDO EXISTIREM: copie cada um pra public/operador/ e preencha o
+// `videoSrc` correspondente — ex.: videoSrc: "/operador/degustacao-bloco-01.mp4";
+// O slot troca o placeholder pelo player automaticamente.
+// ============================================================================
+const degustacao = [
+  {
+    bloco: "Bloco 1",
+    titulo: "Entrar operando",
+    descricao: "A primeira aula: o assistente sai da agenda e entra em operação.",
+    videoSrc: "/operador/degustacao-bloco-01.mp4",
+  },
+  {
+    bloco: "Bloco 10",
+    titulo: "A mesa em ação",
+    descricao: "As IAs especialistas deliberando um caso real, com divergência e tudo.",
+    videoSrc: "/operador/degustacao-bloco-10.mp4",
+  },
+  {
+    bloco: "Bloco 14",
+    titulo: "Página no ar",
+    descricao: "Uma página de verdade criada e publicada na tela, passo a passo.",
+    videoSrc: "/operador/degustacao-bloco-14.mp4",
   },
 ];
 
@@ -285,7 +391,7 @@ export default function OperadorPage() {
               </p>
             </div>
 
-            {/* Mascote apresentador — versão externa (sem o "M" da testa) */}
+            {/* Mascote apresentador — o mesmo vídeo em loop da home do site */}
             <div className="relative max-w-[420px] mx-auto w-full">
               <div className="absolute -top-5 left-2 sm:-left-6 z-10 bg-white text-[#050505] rounded-2xl px-5 py-3 shadow-xl max-w-[92%]">
                 <p className="text-sm sm:text-base font-bold tracking-tight">
@@ -293,19 +399,47 @@ export default function OperadorPage() {
                 </p>
                 <div className="absolute -bottom-2 left-10 w-4 h-4 bg-white rotate-45" />
               </div>
-              <Image
-                src="/operador/mascote-thunderia.webp"
-                alt="ThunderIA, mascote apresentadora do curso Operador de IA pelo Celular"
-                width={840}
-                height={840}
+              <video
                 className="w-full h-auto rounded-2xl border border-[#1f3a5c] shadow-2xl"
-                priority
-              />
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster="/thunder-poster.jpg"
+                aria-label="ThunderIA, a IA Executora que narra e apresenta o curso Operador de IA pelo Celular"
+              >
+                <source src="/thunder-loop.webm" type="video/webm" />
+                <source src="/thunder-loop.mp4" type="video/mp4" />
+              </video>
               <p className="text-xs text-[#7D8290] mt-4 text-center">
                 ThunderIA — a IA Executora que narra e apresenta o curso, sob o comando do André.
               </p>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* VSL — VÍDEO DE APRESENTAÇÃO */}
+      <section className="py-32 px-6 bg-[#050505]">
+        <div className="max-w-4xl mx-auto">
+          <div className="mb-12 text-center">
+            <p className="text-xs font-mono text-[#00FF87] tracking-[0.15em] uppercase mb-4">
+              Vídeo de Apresentação
+            </p>
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Antes de ler, <span className="text-[#00FF87]">assiste.</span>
+            </h2>
+            <p className="text-lg text-[#B8BCC8] max-w-2xl mx-auto">
+              A ThunderIA apresenta o curso do jeito que ele é: operação real, na tela do celular,
+              sem palco e sem promessa.
+            </p>
+          </div>
+          <VideoSlot
+            src={VSL_VIDEO_SRC}
+            titulo="Apresentação do Operador de IA pelo Celular"
+            textoPlaceholder="Vídeo de apresentação chegando — a ThunderIA está gravando. Enquanto isso, o curso por dentro está logo abaixo."
+          />
         </div>
       </section>
 
@@ -388,11 +522,38 @@ export default function OperadorPage() {
             {modulos.map((modulo) => (
               <div
                 key={modulo.numero}
-                className="border border-white/[0.08] rounded-xl p-8 bg-gradient-to-br from-[#0c1830] to-[#050505] hover:border-[#00FF87]/30 transition-all"
+                className="border border-white/[0.08] rounded-xl overflow-hidden bg-gradient-to-br from-[#0c1830] to-[#050505] hover:border-[#00FF87]/30 transition-all flex flex-col"
               >
-                <p className="text-sm font-mono text-[#00E5FF] mb-4">{modulo.numero}</p>
-                <h3 className="text-lg font-semibold text-white mb-3">{modulo.titulo}</h3>
-                <p className="text-sm text-[#B8BCC8] leading-relaxed">{modulo.descricao}</p>
+                <Image
+                  src={modulo.imagem}
+                  alt={modulo.imagemAlt}
+                  width={768}
+                  height={1365}
+                  className={`w-full aspect-[4/3] object-cover ${modulo.foco ?? "object-top"}`}
+                />
+                <div className="p-8 pt-6 flex flex-col flex-1">
+                  <p className="text-sm font-mono text-[#00E5FF] mb-4">{modulo.numero}</p>
+                  <h3 className="text-lg font-semibold text-white mb-3">{modulo.titulo}</h3>
+                  <p className="text-sm text-[#B8BCC8] leading-relaxed">{modulo.descricao}</p>
+                  {modulo.ferramentas && (
+                    <div className="mt-5">
+                      <div className="flex flex-wrap gap-2">
+                        {modulo.ferramentas.map((ferramenta) => (
+                          <span
+                            key={ferramenta}
+                            className="text-xs font-mono px-3 py-1.5 rounded-full border border-[#00E5FF]/30 text-[#00E5FF] bg-[#00E5FF]/5"
+                          >
+                            {ferramenta}
+                          </span>
+                        ))}
+                      </div>
+                      <p className="text-[11px] text-[#7D8290] mt-3 leading-relaxed">
+                        Ferramentas de terceiros citadas de forma descritiva — são as que aparecem
+                        na operação real. Sem afiliação nem endosso.
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -403,6 +564,37 @@ export default function OperadorPage() {
               introdução e o vídeo de encerramento estão em produção e entram em sequência — a
               página diz o que está pronto, e o curso entrega o que a página diz.
             </p>
+          </div>
+
+          {/* DEGUSTAÇÃO */}
+          <div className="mt-24">
+            <div className="mb-12 text-center">
+              <p className="text-xs font-mono text-[#00FF87] tracking-[0.15em] uppercase mb-4">
+                Degustação
+              </p>
+              <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
+                Espia uma aula <span className="text-[#00FF87]">por dentro</span>
+              </h3>
+              <p className="text-[#B8BCC8] max-w-2xl mx-auto leading-relaxed">
+                Recortes de aulas reais do curso — a mesma tela, a mesma narração e o mesmo ritmo
+                que você encontra lá dentro.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              {degustacao.map((item) => (
+                <div key={item.bloco}>
+                  <VideoSlot
+                    vertical
+                    src={item.videoSrc}
+                    titulo={`${item.bloco} — ${item.titulo}`}
+                    textoPlaceholder="Recorte chegando — em produção."
+                  />
+                  <p className="text-sm font-mono text-[#00E5FF] mt-4">{item.bloco}</p>
+                  <h4 className="text-base font-semibold text-white mt-1">{item.titulo}</h4>
+                  <p className="text-sm text-[#B8BCC8] mt-1 leading-relaxed">{item.descricao}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
