@@ -29,7 +29,7 @@ export default function ObrigadoOperador() {
         }}
       >
         <Image
-          src="/operador/mascote-thunderia.png"
+          src="/operador/mascote-thunderia.webp"
           alt="ThunderIA, mascote do Operador de IA pelo Celular"
           width={180}
           height={180}
