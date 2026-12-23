@@ -32,14 +32,12 @@ import { PHONE_IARA } from "@/lib/whatsapp";
 const KIWIFY_CHECKOUT_URL = "";
 
 // ============================================================================
-// 🎬 VSL — VÍDEO DE APRESENTAÇÃO (em produção)
-// O arquivo final sai de ~/workspace/curso-muse-celular/vsl/.
-// QUANDO ELE EXISTIR: copie o arquivo pra public/operador/ e cole o caminho
-// aqui — ex.: const VSL_VIDEO_SRC = "/operador/vsl-operador.mp4";
-// O slot abaixo troca o placeholder pelo player automaticamente.
-// Enquanto estiver VAZIO (""), aparece o aviso honesto "chegando".
+// 🎬 VSL — VÍDEO DE APRESENTAÇÃO (hospedado no YouTube, NÃO LISTADO)
+// A VSL auto-hospedada não tocava no celular do André; a decisão dele foi
+// hospedar no canal do YouTube "Operador de IA pelo Celular" e incorporar
+// aqui via embed. O vídeo é NÃO LISTADO (só abre por este embed/link).
 // ============================================================================
-const VSL_VIDEO_SRC = "/operador/vsl-operador.mp4";
+const VSL_YOUTUBE_EMBED = "https://www.youtube.com/embed/XHq7MNGyT1I";
 
 const PRECO = "R$ 97";
 
@@ -134,6 +132,23 @@ function VideoSlot({
       </span>
       <p className="text-white font-semibold">{titulo}</p>
       <p className="text-sm text-[#7D8290] leading-relaxed">{textoPlaceholder}</p>
+    </div>
+  );
+}
+
+// Player da VSL: embed do YouTube (vídeo vertical 9:16, não listado),
+// no mesmo padrão visual dos slots de vídeo da página.
+function VslEmbed({ titulo }: { titulo: string }) {
+  return (
+    <div className="w-full max-w-[480px] mx-auto">
+      <iframe
+        src={VSL_YOUTUBE_EMBED}
+        title={titulo}
+        className="w-full aspect-[9/16] rounded-2xl border border-[#1f3a5c] bg-black shadow-2xl"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        loading="lazy"
+      />
     </div>
   );
 }
@@ -435,11 +450,7 @@ export default function OperadorPage() {
               sem palco e sem promessa.
             </p>
           </div>
-          <VideoSlot
-            src={VSL_VIDEO_SRC}
-            titulo="Apresentação do Operador de IA pelo Celular"
-            textoPlaceholder="Vídeo de apresentação chegando — a ThunderIA está gravando. Enquanto isso, o curso por dentro está logo abaixo."
-          />
+          <VslEmbed titulo="Apresentação do Operador de IA pelo Celular" />
         </div>
       </section>
 
