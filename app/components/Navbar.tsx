@@ -202,6 +202,10 @@ export default function Navbar() {
             Sobre
           </Link>
 
+          <Link href="/jogos" className="text-sm text-ice/60 hover:text-ice transition-colors">
+            Jogos
+          </Link>
+
           {/* Blog dropdown */}
           <div className="relative group">
             <button className="flex items-center gap-1 text-sm text-ice/60 hover:text-ice transition-colors py-1 font-semibold text-brand">
@@ -377,6 +381,10 @@ export default function Navbar() {
 
           <Link href="/sobre" className="text-sm text-ice/70 hover:text-ice py-2 transition-colors" onClick={() => setOpen(false)}>
             Sobre
+          </Link>
+
+          <Link href="/jogos" className="text-sm text-ice/70 hover:text-ice py-2 transition-colors" onClick={() => setOpen(false)}>
+            Jogos
           </Link>
 
           <button
