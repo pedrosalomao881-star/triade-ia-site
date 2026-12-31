@@ -24,12 +24,9 @@ import {
 // entra como uma nova seção neste mesmo arquivo, seguindo o modelo do
 // Mata Escura — sem mexer nas seções dos jogos que já estão no ar.
 //
-// ⚠️ LINK DO JOGO — MATA ESCURA ⚠️
-// O link público do jogo está temporariamente bloqueado na hospedagem atual.
-// QUANDO O LINK FINAL EXISTIR: troque o href="#" do botão "Jogar agora"
-// (componente BotaoJogar, abaixo) pela URL real do jogo —
-// ex.: href="https://..." — e apague o aviso "link em ativação".
-// Enquanto isso, NÃO invente URL: o botão fica no placeholder "#".
+// ✅ LINK DO JOGO — MATA ESCURA (no ar desde 31/12/2026)
+// Página pública do jogo no itch.io: https://andrerochasalomao.itch.io/mata-escura
+// O botão "Jogar agora" (componente BotaoJogar, abaixo) aponta pra ela.
 // ============================================================================
 
 export const metadata: Metadata = {
@@ -63,21 +60,20 @@ export const metadata: Metadata = {
   },
 };
 
-// Botão "Jogar agora": placeholder honesto enquanto o link público do jogo
-// está em ativação (ver o aviso no topo deste arquivo).
+// Botão "Jogar agora": aponta pra página pública do jogo no itch.io
+// (ver o aviso no topo deste arquivo).
 function BotaoJogar({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex flex-col items-center gap-2 ${className}`}>
-      {/* LINK FINAL DO JOGO: substituir o href="#" abaixo pela URL pública
-          do Mata Escura quando ela for liberada. */}
       <a
-        href="#"
-        aria-disabled="true"
+        href="https://andrerochasalomao.itch.io/mata-escura"
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex items-center justify-center gap-2 px-10 py-4 rounded-lg font-semibold text-sm tracking-wide bg-[#C8A84B] text-[#050505] hover:bg-[#d9ba60] shadow-lg shadow-[#C8A84B]/20 transition-all active:scale-95"
       >
         <Gamepad2 className="w-5 h-5" /> Jogar agora
       </a>
-      <span className="text-xs text-[#8a8f9e]">Link de acesso em ativação — abre em instantes, direto no navegador.</span>
+      <span className="text-xs text-[#8a8f9e]">Grátis — abre direto no navegador, sem login.</span>
     </span>
   );
 }
